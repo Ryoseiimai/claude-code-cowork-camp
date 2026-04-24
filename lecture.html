@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code &amp; Cowork 1日Camp ― 講義スライド</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #D97757;
+    --orange-light: #E8A284;
+    --cream: #F5F0E8;
+    --ink: #0F0F0F;
+    --gray: #8A8A8A;
+  }
+  .reveal {
+    font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .reveal .slides section {
+    text-align: left;
+    padding: 40px 60px;
+  }
+  .reveal .slides section.center { text-align: center; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    color: var(--cream);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  .reveal h1 { font-size: 3.2em; line-height: 1.1; margin-bottom: 0.3em; }
+  .reveal h2 { font-size: 2em; line-height: 1.2; margin-bottom: 0.4em; }
+  .reveal h3 { font-size: 1.3em; line-height: 1.3; margin-bottom: 0.5em; }
+  .reveal .highlight { color: var(--orange); }
+  .reveal .subtitle { font-size: 1.1em; color: var(--gray); font-weight: 500; }
+  .reveal p { line-height: 1.65; margin-bottom: 0.8em; }
+  .reveal ul { line-height: 1.9; margin-left: 0.5em; }
+  .reveal li { margin-bottom: 0.3em; }
+  .reveal code {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    background: rgba(217, 119, 87, 0.15);
+    color: var(--orange-light);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .reveal pre {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55em;
+    line-height: 1.6;
+    color: #e8e8e8;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    overflow-x: auto;
+    width: 100%;
+  }
+  .reveal pre code { background: none; color: inherit; padding: 0; }
+  .reveal pre .c-blue { color: #6DB9F2; }
+  .reveal pre .c-green { color: #A5D86E; }
+  .reveal pre .c-yellow { color: #F2C94C; }
+  .reveal pre .c-orange { color: var(--orange-light); }
+  .reveal pre .c-gray { color: #666; }
+
+  .reveal .part-cover {
+    background: linear-gradient(135deg, var(--orange) 0%, #c05d3e 100%);
+    text-align: center;
+    padding-top: 15vh;
+  }
+  .reveal .part-cover .part-label {
+    font-size: 0.7em;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.85);
+    font-weight: 700;
+    margin-bottom: 0.6em;
+  }
+  .reveal .part-cover h1 {
+    font-size: 4em;
+    color: white;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .reveal .cover {
+    text-align: center;
+    padding-top: 12vh;
+  }
+  .reveal .badge {
+    display: inline-block;
+    padding: 8px 22px;
+    background: var(--orange);
+    color: white;
+    border-radius: 100px;
+    font-size: 0.5em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+  .reveal .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 0 auto 14px;
+    max-width: 900px;
+  }
+  .reveal .card.orange {
+    background: rgba(217, 119, 87, 0.15);
+    border-color: rgba(217, 119, 87, 0.4);
+  }
+  .reveal .card h3 { color: var(--orange); margin-bottom: 0.3em; font-size: 1.1em; }
+  .reveal .num {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    line-height: 44px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 0.8em;
+    margin-right: 14px;
+    vertical-align: middle;
+  }
+  .reveal .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.04);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-size: 0.8em;
+  }
+  .reveal .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .reveal .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .reveal .emoji-big {
+    font-size: 4em;
+    margin-bottom: 0.2em;
+    display: block;
+  }
+  .reveal .fact {
+    background: rgba(217, 119, 87, 0.12);
+    border-left: 6px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 24px;
+    font-size: 0.85em;
+    line-height: 1.7;
+    margin: 18px 0;
+  }
+  .reveal .warn {
+    background: rgba(255, 165, 0, 0.08);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.75em;
+    color: #FFD580;
+    margin: 14px 0;
+  }
+  .reveal .ok {
+    background: rgba(80, 200, 120, 0.1);
+    border: 1px solid rgba(80, 200, 120, 0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.75em;
+    color: #A5E3B8;
+    margin: 14px 0;
+  }
+  .reveal .progress-bar { background: var(--orange) !important; }
+  .reveal .big-quote {
+    font-size: 1.6em;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--cream);
+  }
+  .reveal .big-quote .highlight { color: var(--orange); }
+  .reveal .small-label {
+    color: var(--orange);
+    font-size: 0.55em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5em;
+    text-transform: uppercase;
+  }
+  .reveal .step-flow {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.7em;
+  }
+  .reveal .step-flow .box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 18px;
+  }
+  .reveal .step-flow .arrow { color: var(--orange); font-size: 1.3em; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ========== 1. 表紙 ========== -->
+<section class="cover">
+  <div class="badge">HORIEMON AI SCHOOL</div>
+  <h1>Claude Code <span class="highlight">&amp;</span><br>Cowork 1日Camp</h1>
+  <p class="subtitle" style="margin-top: 30px;">今日、あなたのPCで<br>AIが仕事を始める</p>
+  <p style="margin-top: 60px; font-size: 0.5em; color: var(--gray);">2026年5月 ― 今井涼晴</p>
+</section>
+
+<!-- ========== 2. 今日のゴール ========== -->
+<section class="center">
+  <h2>今日のゴール</h2>
+  <div class="card orange" style="margin-top: 40px;">
+    <p style="font-size: 1.3em; font-weight: 700;">
+      帰る時には、自分のPCで<br>
+      <span class="highlight">Claude Codeが動いてる</span>状態
+    </p>
+  </div>
+  <p style="margin-top: 30px; font-size: 0.8em; color: var(--gray);">
+    使いこなすじゃなくて「動かせる」がゴール。完璧は目指さない。
+  </p>
+</section>
+
+<!-- ========== 3. 今日の流れ ========== -->
+<section>
+  <h2>今日の流れ</h2>
+  <div style="margin-top: 30px;">
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 140px;">9:00-12:00</div>
+      <div><strong>講義</strong><br><span style="color: var(--gray); font-size: 0.9em;">Claude Codeって何？ → インストール → 使い方 → Cowork</span></div>
+    </div>
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 140px;">12:00-13:00</div>
+      <div><strong>お昼休み</strong></div>
+    </div>
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 140px;">13:00-18:00</div>
+      <div><strong>ハンズオン＆Q&amp;A</strong><br><span style="color: var(--gray); font-size: 0.9em;">各自動かす。詰まったら全部聞いて</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top: 20px;">
+    <strong>お願い</strong>：分からなかったら<strong>いつでも遮ってOK</strong>。ゆっくりでOK。完璧不要。
+  </div>
+</section>
+
+<!-- ========== 4. Part 2 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 2</div>
+  <h1>Claude Codeって<br>何？</h1>
+</section>
+
+<!-- ========== 5. Claudeの入り口 ========== -->
+<section>
+  <h2>Claudeは3つの入り口がある</h2>
+  <div style="margin-top: 30px;">
+    <div class="step">
+      <div style="font-size: 2em;">🌐</div>
+      <div><strong>Claude.ai（ブラウザ）</strong><br><span style="color: var(--gray); font-size: 0.85em;">ChatGPTと同じ使い方</span></div>
+    </div>
+    <div class="step" style="border-left-color: var(--orange); background: rgba(217,119,87,0.12);">
+      <div style="font-size: 2em;">💻</div>
+      <div><strong class="highlight">Claude Code（ターミナル）← 今日の本題</strong><br><span style="color: var(--gray); font-size: 0.85em;">自分のPCで動く。ファイルも触れる。仕事を任せられる</span></div>
+    </div>
+    <div class="step">
+      <div style="font-size: 2em;">📱</div>
+      <div><strong>スマホアプリ</strong><br><span style="color: var(--gray); font-size: 0.85em;">外出先でサクッと聞く時</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. ChatGPTとの違い ========== -->
+<section class="center">
+  <h2><span class="highlight">ここが違う</span></h2>
+  <div class="big-quote" style="margin-top: 30px;">
+    ChatGPT は <span style="color: var(--gray);">「質問に答える」</span><br><br>
+    Claude Code は <span class="highlight">「手を動かす」</span>
+  </div>
+  <p style="margin-top: 20px; font-size: 0.7em; color: var(--gray);">
+    ファイルを直接読み書きできる。コマンドを実行できる。長時間働ける。
+  </p>
+</section>
+
+<!-- ========== 7. 何ができる ========== -->
+<section>
+  <h2>たとえば何ができる？</h2>
+  <div class="grid2" style="margin-top: 30px;">
+    <div class="card">
+      <h3>📁 ファイル操作</h3>
+      <p style="font-size: 0.75em;">「このフォルダ100個のファイル、日付でリネームして」</p>
+    </div>
+    <div class="card">
+      <h3>📊 データ整理</h3>
+      <p style="font-size: 0.75em;">「Excelの売上、月別に集計してレポートにして」</p>
+    </div>
+    <div class="card">
+      <h3>🌐 情報収集</h3>
+      <p style="font-size: 0.75em;">「この会社一覧のメアドを全部調べて」</p>
+    </div>
+    <div class="card">
+      <h3>📝 文章・コード</h3>
+      <p style="font-size: 0.75em;">「議事録整形して」「HTMLのボタンオレンジに」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. なぜ今 ========== -->
+<section class="center">
+  <div class="big-quote">
+    Claude Codeが来る前、<br>
+    PCで1時間かかってた作業が、<br>
+    <span class="highlight">今は30秒で終わる。</span>
+  </div>
+  <p style="margin-top: 30px; font-size: 0.7em; color: var(--gray);">
+    大げさじゃなくマジです
+  </p>
+</section>
+
+<!-- ========== 8.5 料金プラン ========== -->
+<section>
+  <h2>料金プラン（これだけ押さえる）</h2>
+  <div style="margin-top: 24px;">
+    <div class="step" style="border-left-color: #888;">
+      <div style="font-weight: 800; min-width: 170px; color: #999;">Free（無料）</div>
+      <div>お試し用。1日数回まで。今日はこれでも試せる</div>
+    </div>
+    <div class="step" style="border-left-color: var(--orange); background: rgba(217,119,87,0.12);">
+      <div style="font-weight: 800; min-width: 170px; color: var(--orange);">Pro（月$20 ≒ 3,000円）</div>
+      <div><strong>個人で本気で使うならコレ。</strong>今日以降の練習にはこれで十分</div>
+    </div>
+    <div class="step" style="border-left-color: #888;">
+      <div style="font-weight: 800; min-width: 170px; color: #999;">Max（月$100〜）</div>
+      <div>ヘビーユーザー向け。1日中使い倒したい人</div>
+    </div>
+  </div>
+  <div class="fact" style="margin-top: 16px;">
+    最初は<strong>Free</strong>で試して、「これ毎日使いたい」と思ったら<strong>Proに上げる</strong>のがおすすめ。
+  </div>
+</section>
+
+<!-- ========== 9. Part 3 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 3</div>
+  <h1>インストール</h1>
+</section>
+
+<!-- ========== 10. 大きな流れ ========== -->
+<section>
+  <h2>大きな流れ（5ステップ）</h2>
+  <div class="step-flow" style="margin-top: 40px;">
+    <div class="box">Claude.ai<br>登録</div>
+    <div class="arrow">→</div>
+    <div class="box">ターミナル<br>を開く</div>
+    <div class="arrow">→</div>
+    <div class="box">Node.js<br>インストール</div>
+    <div class="arrow">→</div>
+    <div class="box">Claude Code<br>インストール</div>
+    <div class="arrow">→</div>
+    <div class="box" style="background: rgba(217,119,87,0.25);">起動 🎉</div>
+  </div>
+  <p style="margin-top: 40px; font-size: 0.8em; text-align: center; color: var(--gray);">
+    一緒にやるから心配しないで
+  </p>
+</section>
+
+<!-- ========== 11. Step 1-2 ========== -->
+<section>
+  <h2>Step 1-2: アカウント＆ターミナル</h2>
+  <div style="margin-top: 30px;">
+    <div class="step"><span class="num">1</span><div>ブラウザで <code>claude.ai</code> → Sign up → Googleでログイン</div></div>
+    <div class="step"><span class="num">2a</span><div><strong>Win</strong>: スタートから「<code>PowerShell</code>」を検索して開く</div></div>
+    <div class="step"><span class="num">2b</span><div><strong>Mac</strong>: Cmd+Spaceで「<code>ターミナル</code>」検索→Enter</div></div>
+  </div>
+  <div class="warn" style="margin-top: 16px;">
+    ターミナル＝黒い画面で文字を打つやつ。怖がらなくて大丈夫。
+  </div>
+</section>
+
+<!-- ========== 12. Step 3-4 ========== -->
+<section>
+  <h2>Step 3-4: Node.js → Claude Code</h2>
+  <p style="margin-top: 16px; font-size: 0.8em;">
+    <strong>Step 3:</strong> ブラウザで <code>nodejs.org</code> → LTS版をダウンロード → インストール（全部Next）
+  </p>
+  <p style="margin-top: 12px; font-size: 0.8em;">
+    <strong>Step 4:</strong> ターミナルで下の1行：
+  </p>
+  <pre style="margin-top: 12px;"><code><span class="c-green">npm install -g @anthropic-ai/claude-code</span></code></pre>
+  <div class="ok" style="margin-top: 14px;">
+    完了すると「added XX packages」みたいなメッセージが出る。2-3分かかる。
+  </div>
+</section>
+
+<!-- ========== 13. Step 5 起動 ========== -->
+<section>
+  <h2>Step 5: 起動＆ログイン</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-green">claude</span></code></pre>
+  <p style="margin-top: 16px; font-size: 0.8em;">
+    初回はブラウザが立ち上がる → Claude.aiでログイン → 承認 → ターミナルに戻る
+  </p>
+  <pre style="margin-top: 20px;"><code><span class="c-orange">╭──────────────────────────────────╮
+│ ✻ Welcome to Claude Code!        │
+│   /help for help                 │
+╰──────────────────────────────────╯</span>
+
+<span class="c-gray">&gt;</span> <span class="c-yellow">_</span></code></pre>
+  <p style="margin-top: 16px; font-size: 0.75em; color: var(--gray);">この画面が出たら<strong class="highlight">完了</strong></p>
+</section>
+
+<!-- ========== 14. うまくいかない時 ========== -->
+<section>
+  <h2>うまくいかない時</h2>
+  <div style="margin-top: 24px;">
+    <div class="step">
+      <div style="font-size: 1.5em;">❌</div>
+      <div><code>command not found: claude</code> → ターミナル再起動</div>
+    </div>
+    <div class="step">
+      <div style="font-size: 1.5em;">❌</div>
+      <div><code>npm: command not found</code> → Node.js入ってない、Step 3から</div>
+    </div>
+    <div class="step">
+      <div style="font-size: 1.5em;">❌</div>
+      <div>権限エラー → Winは管理者実行、Macは <code>sudo</code> 付ける</div>
+    </div>
+  </div>
+  <div class="fact" style="margin-top: 20px;">
+    <strong>それでも動かない人は、ここで俺が直接見にいくから声かけて。</strong>
+  </div>
+</section>
+
+<!-- ========== 15. 休憩 ========== -->
+<section class="center">
+  <h2>休憩 ☕ <span style="font-size: 0.6em; color: var(--gray);">10分</span></h2>
+</section>
+
+<!-- ========== 16. Part 4 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 4</div>
+  <h1>実際に使う</h1>
+</section>
+
+<!-- ========== 17. 日本語でOK ========== -->
+<section>
+  <h2>基本は<span class="highlight">日本語で話すだけ</span></h2>
+  <pre style="margin-top: 20px;"><code><span class="c-gray">&gt;</span> <span class="c-green">今日の日付を教えて</span>
+
+<span class="c-gray">Claude:</span>
+2026年5月11日（月）です。</code></pre>
+  <div class="fact" style="margin-top: 16px;">
+    友達に話すみたいでOK。「〜してくれる？」「〜してほしい」で通じる。
+  </div>
+</section>
+
+<!-- ========== 18. やってみる ========== -->
+<section>
+  <h2>やってみる ①：フォルダを見る</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-gray">&gt;</span> <span class="c-green">デスクトップにあるファイル教えて</span>
+
+<span class="c-gray">Claude:</span>
+<span class="c-blue">● Bash(ls ~/Desktop)</span>
+  ⎿  report.pdf
+     presentation.pptx
+     notes.txt
+     ...</code></pre>
+  <p style="margin-top: 14px; font-size: 0.75em; color: var(--gray);">
+    Claudeが勝手に <code>ls</code> コマンド叩いて教えてくれる
+  </p>
+</section>
+
+<!-- ========== 19. ファイル作る ========== -->
+<section>
+  <h2>やってみる ②：ファイル作る／直す</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-gray">&gt;</span> <span class="c-green">デスクトップに「買い物.txt」作って
+   牛乳、卵、パン って書いて</span>
+
+<span class="c-blue">● Write(~/Desktop/買い物.txt)</span>
+  作成完了。
+
+<span class="c-gray">&gt;</span> <span class="c-green">さっきの買い物にバナナ追加して</span>
+
+<span class="c-blue">● Edit(~/Desktop/買い物.txt)</span>
+  バナナ追加しました。</code></pre>
+  <p style="margin-top: 14px; font-size: 0.75em; color: var(--gray);">
+    デスクトップ見ると<strong class="highlight">ファイルできてる</strong>
+  </p>
+</section>
+
+<!-- ========== 20. 止める＆リセット ========== -->
+<section>
+  <h2>操作で覚えるのは<span class="highlight">これだけ</span></h2>
+  <div style="margin-top: 24px;">
+    <div class="step">
+      <div style="font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 1.2em; min-width: 140px;">ESCキー</div>
+      <div>Claudeの作業を途中で止める</div>
+    </div>
+    <div class="step">
+      <div style="font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 1.2em; min-width: 140px;">/help</div>
+      <div>困った時のメニュー表示</div>
+    </div>
+    <div class="step">
+      <div style="font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 1.2em; min-width: 140px;">/clear</div>
+      <div>話の流れをリセット</div>
+    </div>
+    <div class="step">
+      <div style="font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 1.2em; min-width: 140px;">/exit</div>
+      <div>Claude Code終了</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 21. 頼み方のコツ ========== -->
+<section>
+  <h2>頼み方のコツ</h2>
+  <div class="grid2" style="margin-top: 24px;">
+    <div class="card">
+      <h3 style="color: #FF9999;">❌ 悪い例</h3>
+      <p style="font-size: 0.75em; font-family: monospace;">「ls -la | grep TODO して...」</p>
+      <p style="font-size: 0.68em; margin-top: 8px; color: var(--gray);">→ コマンドを自分で書いてる（それはClaudeの仕事）</p>
+    </div>
+    <div class="card" style="border-color: rgba(80,200,120,0.3); background: rgba(80,200,120,0.05);">
+      <h3 style="color: #A5E3B8;">✅ いい例</h3>
+      <p style="font-size: 0.75em;">「TODOって書いてる行を全部探して」</p>
+      <p style="font-size: 0.68em; margin-top: 8px; color: var(--gray);">→ やりたいこと言うだけ。手段はClaudeが決める</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 22. Part 5 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 5</div>
+  <h1>裏で何が<br>起きてるか</h1>
+</section>
+
+<!-- ========== 23. 3大ツール ========== -->
+<section class="center">
+  <h2>Claudeが使う手は<span class="highlight">4つ</span></h2>
+  <div class="grid2" style="margin-top: 40px;">
+    <div class="card"><h3>📖 Read</h3><p style="font-size: 0.75em;">ファイルを読む</p></div>
+    <div class="card"><h3>✍️ Write</h3><p style="font-size: 0.75em;">ファイル新規作成</p></div>
+    <div class="card"><h3>🔧 Edit</h3><p style="font-size: 0.75em;">一部だけ書き換え</p></div>
+    <div class="card"><h3>⚡ Bash</h3><p style="font-size: 0.75em;">コマンド実行</p></div>
+  </div>
+  <p style="margin-top: 30px; font-size: 0.75em; color: var(--gray);">
+    これが分かると、裏で何が起きてるか全部見える
+  </p>
+</section>
+
+<!-- ========== 24. 🔵 ブルー行 ========== -->
+<section>
+  <h2>🔵 ブルー行の読み方</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-blue">● Bash(ls ~/Desktop)</span>
+  ⎿  report.pdf, notes.txt, ...</code></pre>
+  <div style="margin-top: 20px;">
+    <div class="step"><div><strong class="highlight">●</strong> ：今やってること</div></div>
+    <div class="step"><div><strong class="highlight">ツール名()</strong> ：どの手を使ったか</div></div>
+    <div class="step"><div><strong class="highlight">⎿</strong> ：その結果</div></div>
+  </div>
+  <p style="margin-top: 14px; font-size: 0.75em; color: var(--gray);">
+    これでClaudeの動きがリアルタイムで分かる
+  </p>
+</section>
+
+<!-- ========== 25. 安全の話 ========== -->
+<section>
+  <h2>安全のしくみ</h2>
+  <div style="margin-top: 24px;">
+    <div class="step">
+      <div style="font-size: 1.5em;">✅</div>
+      <div><strong>ファイル触る系</strong>は初回に確認画面が出る</div>
+    </div>
+    <div class="step">
+      <div style="font-size: 1.5em;">⚠️</div>
+      <div><strong>危ないコマンド</strong>（削除とか）は必ず確認される</div>
+    </div>
+    <div class="step">
+      <div style="font-size: 1.5em;">🛑</div>
+      <div><strong>ESCキー</strong>でいつでも止められる</div>
+    </div>
+  </div>
+  <div class="ok" style="margin-top: 20px;">
+    「間違って消しちゃった」系は、まず起きない作り
+  </div>
+</section>
+
+<!-- ========== 26. 応用 ========== -->
+<section>
+  <h2>応用の一例</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-gray">&gt;</span> <span class="c-green">このPNG画像見て、何のグラフか教えて</span>
+
+<span class="c-blue">● Read(~/Desktop/graph.png)</span>
+
+<span class="c-gray">Claude:</span>
+売上の推移グラフですね。右肩上がりで、
+3月にピークがあります...</code></pre>
+  <div class="fact" style="margin-top: 16px;">
+    <strong>画像も読める</strong>。スクショをドラッグ＆ドロップするだけでもOK。
+  </div>
+</section>
+
+<!-- ========== 27. Part 6 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 6</div>
+  <h1>Cowork編</h1>
+</section>
+
+<!-- ========== 28. Cowork = 何 ========== -->
+<section class="center">
+  <h2>Cowork = <span class="highlight">Claudeを外のアプリと繋ぐ</span></h2>
+  <p style="margin-top: 30px; font-size: 0.9em; line-height: 1.9;">
+    Claude Code：自分のPCでの作業<br><br>
+    Cowork：Gmail、Slack、カレンダーと繋げて<br>
+    <strong class="highlight">仕事全体をClaudeと一緒にやる</strong>
+  </p>
+  <p style="margin-top: 24px; font-size: 0.6em; color: var(--gray);">
+    ※「Cowork」は Claude.ai の「<strong>コネクター機能</strong>」のこと。<br>
+    公式ドキュメントで検索する時は「Claude connectors」で調べて
+  </p>
+</section>
+
+<!-- ========== 29. 繋がる先 ========== -->
+<section>
+  <h2>繋げられるアプリ</h2>
+  <div class="grid3" style="margin-top: 30px;">
+    <div class="card"><div class="emoji-big">📧</div><h3 style="font-size: 0.9em;">Gmail</h3></div>
+    <div class="card"><div class="emoji-big">📅</div><h3 style="font-size: 0.9em;">Calendar</h3></div>
+    <div class="card"><div class="emoji-big">💬</div><h3 style="font-size: 0.9em;">Slack</h3></div>
+    <div class="card"><div class="emoji-big">📁</div><h3 style="font-size: 0.9em;">Drive</h3></div>
+    <div class="card"><div class="emoji-big">💻</div><h3 style="font-size: 0.9em;">GitHub</h3></div>
+    <div class="card"><div class="emoji-big">🗒️</div><h3 style="font-size: 0.9em;">Notion</h3></div>
+  </div>
+  <p style="margin-top: 30px; font-size: 0.78em; text-align: center; color: var(--gray);">
+    Claude.ai → 設定 → コネクター で繋ぐ（普段のログインと同じ）<br>
+    ※ 繋がるアプリは随時増えてる。最新は公式ページで確認
+  </p>
+</section>
+
+<!-- ========== 30. 実例 ========== -->
+<section>
+  <h2>実例：こんな仕事が1行で</h2>
+  <pre style="margin-top: 16px;"><code><span class="c-gray">&gt;</span> <span class="c-green">今日届いた未読メールを重要度順に並べて。
+   返信要るやつは下書きも作って</span>
+
+<span class="c-blue">● Gmail.search_threads(is:unread)</span>
+
+<span class="c-gray">Claude:</span>
+重要度A（今すぐ）: 3件
+  ・田中さんから契約書の件 → 下書き作成済
+  ・請求書（支払期限明日）
+...</code></pre>
+  <p style="margin-top: 14px; font-size: 0.75em; color: var(--gray);">
+    予定調整、Slack要約、Drive検索、ぜんぶ同じノリ
+  </p>
+</section>
+
+<!-- ========== 31. 超重要な注意 ========== -->
+<section>
+  <h2>外部送信は<span class="highlight">必ず人間レビュー</span></h2>
+  <div class="warn" style="margin-top: 24px;">
+    <strong>Claudeが下書きまで作るのはOK。<br>
+    でも「送信」ボタンは自分で押す。</strong><br><br>
+    間違った情報を送ると、取り返しつかない。<br>
+    メール・Slack・DM、全部共通。
+  </div>
+  <p style="margin-top: 20px; font-size: 0.8em; color: var(--gray); text-align: center;">
+    この1点だけは絶対守って
+  </p>
+</section>
+
+<!-- ========== 32. Part 7 表紙 ========== -->
+<section class="part-cover center">
+  <div class="part-label">PART 7</div>
+  <h1>午後の流れ</h1>
+</section>
+
+<!-- ========== 33. 午後スケジュール ========== -->
+<section>
+  <h2>午後やること</h2>
+  <div style="margin-top: 24px;">
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 130px;">13:00-14:00</div>
+      <div><strong>セットアップ再チェック</strong><br><span style="color: var(--gray); font-size: 0.85em;">動いてない人、ここで完全に動くまで</span></div>
+    </div>
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 130px;">14:00-15:30</div>
+      <div><strong>共通課題</strong>：「<span class="highlight">自分専用メモアプリ</span>」作成</div>
+    </div>
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 130px;">15:30-15:40</div>
+      <div>休憩☕</div>
+    </div>
+    <div class="step">
+      <div style="font-weight: 800; color: var(--orange); min-width: 130px;">15:40-18:00</div>
+      <div><strong>Q&amp;A・各自の課題</strong><br><span style="color: var(--gray); font-size: 0.85em;">自分の仕事の悩み持ってきて</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 34. 共通課題 ========== -->
+<section>
+  <h2>共通課題：メモアプリを作る</h2>
+  <div class="card orange" style="margin-top: 24px;">
+    <p style="font-size: 0.9em;"><strong>ゴール</strong>：</p>
+    <ul style="font-size: 0.82em; margin-top: 12px;">
+      <li>ブラウザで開くHTML 1ファイル</li>
+      <li>メモ書く・保存・削除ができる</li>
+      <li>見た目は自分好み</li>
+    </ul>
+  </div>
+  <pre style="margin-top: 16px;"><code><span class="c-gray">&gt;</span> <span class="c-green">シンプルなメモアプリをHTMLで作って。
+   localStorageで保存。1ファイルで完結するように。</span></code></pre>
+  <p style="margin-top: 12px; font-size: 0.78em; color: var(--gray);">
+    こんな一言から始めて、対話しながら育てる
+  </p>
+</section>
+
+<!-- ========== 35. 締め ========== -->
+<section class="center">
+  <h1>ここから<br><span class="highlight">ハンズオン開始</span></h1>
+  <p style="margin-top: 40px; font-size: 0.9em;">昼休み後 <strong>13:00</strong> に戻ってきて</p>
+  <p style="margin-top: 20px; font-size: 0.7em; color: var(--gray);">
+    お昼食べてる間に、Claude.aiだけでも開いとくとスムーズ
+  </p>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: false,
+    transition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+  });
+</script>
+</body>
+</html>

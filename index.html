@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code & Cowork 1日Camp ― 講義ポータル</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #D97757;
+    --orange-dark: #b85f3e;
+    --cream: #F5F0E8;
+    --ink: #1A1A1A;
+    --gray: #666;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(217, 119, 87, 0.12), transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(217, 119, 87, 0.08), transparent 50%),
+      var(--cream);
+  }
+  .container {
+    max-width: 1100px;
+    width: 100%;
+  }
+  .hero {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--orange);
+    color: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  h1 .highlight {
+    color: var(--orange);
+  }
+  .subtitle {
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--gray);
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+  .dates {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .date-card {
+    background: white;
+    padding: 16px 28px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .date-card .time {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+  }
+  .card {
+    background: white;
+    padding: 36px 32px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    border-color: var(--orange);
+  }
+  .card .icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .card .role {
+    font-size: 12px;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .card p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+  .card .arrow {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .footer {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 40px;
+    line-height: 1.8;
+  }
+  .footer strong {
+    color: var(--ink);
+  }
+  .tip {
+    background: rgba(217, 119, 87, 0.08);
+    border: 1px solid rgba(217, 119, 87, 0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 30px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .tip .tip-label {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="badge">ホリエモンAI学校</div>
+    <h1>Claude Code <span class="highlight">&amp;</span> Cowork<br>1日Camp</h1>
+    <p class="subtitle">― 今日、あなたのPCでAIが仕事を始める ―</p>
+    <div class="dates">
+      <div class="date-card">5/11（月）<div class="time">9:00 - 18:00</div></div>
+      <div class="date-card">5/19（火）<div class="time">9:00 - 18:00</div></div>
+      <div class="date-card">5/25（月）<div class="time">9:00 - 18:00</div></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <a href="lecture.html" class="card">
+      <div class="icon">🎬</div>
+      <div class="role">当日これを開く</div>
+      <h2>講義スライド</h2>
+      <p>午前9:00-12:00の3時間で使うメインスライド。キーボードの → ← で進める・戻す。フルスクリーンは F キー。</p>
+      <div class="arrow">スライドを開く →</div>
+    </a>
+
+    <a href="handbook.html" class="card">
+      <div class="icon">📖</div>
+      <div class="role">受講者に配る</div>
+      <h2>受講者ハンドブック</h2>
+      <p>コマンド早見表・ショートカット・よくあるエラーと対処法。印刷してもPDFにしてもOKな1枚構成。</p>
+      <div class="arrow">ハンドブックを開く →</div>
+    </a>
+
+    <a href="talkscript.html" class="card">
+      <div class="icon">🎤</div>
+      <div class="role">講師用（俺専用）</div>
+      <h2>講師台本</h2>
+      <p>スライド1枚ごとに「何を喋るか」が書いてあるカンペ。時間配分・休憩タイミングも。当日は別ウィンドウで開いて裏で見る。</p>
+      <div class="arrow">台本を開く →</div>
+    </a>
+  </div>
+
+  <div class="tip">
+    <span class="tip-label">使い方</span>
+    <strong>当日の流れ</strong>：午前は「講義スライド」を画面共有。「講師台本」は自分の手元で開いておく。終了後、受講者にはZoomチャットなどで「ハンドブック」のリンク or PDF を配る。
+  </div>
+
+  <div class="footer">
+    制作: <strong>今井涼晴</strong> / 2026年4月作成<br>
+    最新のClaude Code情報: <a href="https://docs.claude.com/en/docs/claude-code" style="color: var(--orange);">docs.claude.com/claude-code</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 受講者ハンドブック</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #D97757;
+    --orange-dark: #b85f3e;
+    --cream: #F5F0E8;
+    --ink: #1A1A1A;
+    --gray: #666;
+    --light-gray: #E8E3DA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Sans JP', system-ui, sans-serif;
+    color: var(--ink);
+    background: #fafafa;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: white;
+    padding: 18mm 15mm;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    margin-bottom: 10mm;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 20px;
+    font-weight: 900;
+  }
+  header h1 .highlight { color: var(--orange); }
+  header .subtitle {
+    font-size: 11px;
+    color: var(--gray);
+    text-align: right;
+  }
+  h2 {
+    color: var(--orange);
+    font-size: 16px;
+    font-weight: 800;
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--orange);
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 14px 0 6px;
+    color: var(--ink);
+  }
+  .intro {
+    background: rgba(217, 119, 87, 0.08);
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  th, td {
+    border: 1px solid var(--light-gray);
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--cream);
+    font-weight: 700;
+    font-size: 11px;
+  }
+  td code, p code, li code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(217, 119, 87, 0.12);
+    color: var(--orange-dark);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--orange-dark);
+    white-space: nowrap;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .box {
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .box.orange {
+    background: rgba(217, 119, 87, 0.06);
+    border-color: rgba(217, 119, 87, 0.25);
+  }
+  .box.warn {
+    background: rgba(255, 180, 0, 0.08);
+    border-color: rgba(255, 180, 0, 0.3);
+  }
+  .box.ok {
+    background: rgba(80, 200, 120, 0.08);
+    border-color: rgba(80, 200, 120, 0.3);
+  }
+  .box h3 { margin-top: 0; }
+  ul, ol { padding-left: 20px; font-size: 12px; }
+  ul li, ol li { margin-bottom: 4px; }
+  .tip {
+    font-size: 11px;
+    color: var(--gray);
+    font-style: italic;
+    margin: 4px 0 12px;
+  }
+  .example {
+    background: #1a1a1a;
+    color: #e8e8e8;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 6px 0;
+    white-space: pre-wrap;
+  }
+  .example .c-gray { color: #666; }
+  .example .c-green { color: #A5D86E; }
+  .example .c-orange { color: #E8A284; }
+  .example .c-yellow { color: #F2C94C; }
+  .example .c-blue { color: #6DB9F2; }
+  footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--light-gray);
+    font-size: 10px;
+    color: var(--gray);
+    text-align: center;
+  }
+
+  @media print {
+    body { background: white; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page">
+  <header>
+    <h1>Claude Code <span class="highlight">&amp;</span> Cowork 受講者ハンドブック</h1>
+    <div class="subtitle">
+      ホリエモンAI学校<br>
+      5/11・5/19・5/25 各日 9:00-18:00
+    </div>
+  </header>
+
+  <div class="intro">
+    <strong>このハンドブックの使い方：</strong> 講義中に見ながら手を動かしてOK。家に帰ってからも、困った時の辞書として活用してください。全部覚える必要は<strong>ありません</strong>。
+  </div>
+
+  <h2>1. Claude Code の始め方（5ステップ）</h2>
+  <table>
+    <tr><th style="width: 28px;">#</th><th style="width: 130px;">やること</th><th>コマンド・手順</th></tr>
+    <tr><td>1</td><td>Claude.aiのアカウント作成</td><td>ブラウザで <code>claude.ai</code> → Sign up → Googleでログイン</td></tr>
+    <tr><td>2</td><td>ターミナルを開く</td><td>Win: <code>PowerShell</code> / Mac: Spotlightで「<code>ターミナル</code>」</td></tr>
+    <tr><td>3</td><td>Node.js をインストール</td><td><code>nodejs.org</code> から LTS版ダウンロード → インストール</td></tr>
+    <tr><td>4</td><td>Claude Code をインストール</td><td><code>npm install -g @anthropic-ai/claude-code</code></td></tr>
+    <tr><td>5</td><td>起動 → ログイン</td><td><code>claude</code> → ブラウザで認証 → Welcome画面</td></tr>
+  </table>
+  <p class="tip">※ うまくいかない時：ターミナルを一度閉じて再起動してから、もう一度試す</p>
+
+  <h2>2. 覚えておくコマンド（最重要の5つだけ）</h2>
+  <table>
+    <tr><th style="width: 120px;">コマンド</th><th>使う場面</th></tr>
+    <tr><td><span class="cmd">claude</span></td><td>Claude Code を起動する</td></tr>
+    <tr><td><span class="cmd">/help</span></td><td>困った時の最終兵器。使えるコマンド一覧が出る</td></tr>
+    <tr><td><span class="cmd">/clear</span></td><td>話の流れをリセット（同じセッション内）</td></tr>
+    <tr><td><span class="cmd">/exit</span></td><td>Claude Code を終了</td></tr>
+    <tr><td><span class="cmd">ESCキー</span></td><td>Claudeの作業を途中で止める</td></tr>
+  </table>
+
+  <h2>3. Claudeが使う「手」（ツール）</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>📖 Read</h3>
+      <p>ファイルを読む。Word/Excel/PDF/画像も対応。</p>
+      <p class="tip">例：「report.pdf の要点まとめて」</p>
+    </div>
+    <div class="box">
+      <h3>✍️ Write</h3>
+      <p>新しくファイルを作る。同名があると上書きするので注意。</p>
+      <p class="tip">例：「企画書テンプレ作って」</p>
+    </div>
+    <div class="box">
+      <h3>🔧 Edit</h3>
+      <p>既存ファイルの一部だけ書き換え。他は触らないので安全。</p>
+      <p class="tip">例：「この章だけ150万に変えて」</p>
+    </div>
+    <div class="box">
+      <h3>⚡ Bash</h3>
+      <p>コマンド実行。ファイル移動・圧縮・ダウンロードなど何でも。</p>
+      <p class="tip">例：「PDFを全部サブフォルダに移して」</p>
+    </div>
+  </div>
+
+  <h2>4. 頼み方のコツ</h2>
+  <div class="grid2">
+    <div class="box ok">
+      <h3>✅ いい頼み方</h3>
+      <ul>
+        <li>やりたい結果だけ言う</li>
+        <li>日本語でOK・敬語不要</li>
+        <li>ざっくりでOK（手段はClaudeが考える）</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h3>⚠️ 要注意</h3>
+      <ul>
+        <li>コマンドを自分で書かない（Claudeに任せる）</li>
+        <li>外部に送る前は必ず人間がレビュー</li>
+        <li>機密情報は事前に社内ルール確認</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Page 1 / 2 ― Claude Code &amp; Cowork 受講者ハンドブック
+  </footer>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+  <header>
+    <h1>Claude Code <span class="highlight">&amp;</span> Cowork 受講者ハンドブック</h1>
+    <div class="subtitle">
+      ホリエモンAI学校<br>
+      エラー対処＆クイックレシピ
+    </div>
+  </header>
+
+  <h2>5. よくあるエラーと対処</h2>
+  <table>
+    <tr><th style="width: 35%;">エラーメッセージ</th><th>原因</th><th>対処</th></tr>
+    <tr>
+      <td><code>command not found: claude</code></td>
+      <td>パスが通ってない</td>
+      <td>ターミナル再起動 / Node.js再インストール</td>
+    </tr>
+    <tr>
+      <td><code>npm: command not found</code></td>
+      <td>Node.jsが入ってない</td>
+      <td><code>nodejs.org</code> からLTS版をインストール</td>
+    </tr>
+    <tr>
+      <td><code>EACCES: permission denied</code></td>
+      <td>権限不足</td>
+      <td>Win: 管理者として実行 / Mac: <code>sudo</code> を付ける</td>
+    </tr>
+    <tr>
+      <td><code>Authentication failed</code></td>
+      <td>ログイン切れ</td>
+      <td>ターミナルで <code>/logout</code> →（Claude Code終了）→ <code>claude</code> で再ログイン</td>
+    </tr>
+    <tr>
+      <td><code>Rate limit exceeded</code></td>
+      <td>利用上限</td>
+      <td>数時間待つ / Pro / Max プランにアップ</td>
+    </tr>
+    <tr>
+      <td>Claudeが止まらない</td>
+      <td>ループ・長時間実行</td>
+      <td><strong>ESCキー</strong>を押す（2回で強制停止）</td>
+    </tr>
+  </table>
+
+  <h2>6. クイックレシピ（コピペで使える頼み方）</h2>
+
+  <h3>📁 ファイル整理</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">デスクトップのPDFを全部「PDFs」フォルダに移して、日付別のサブフォルダに振り分けて</span></div>
+
+  <h3>📧 メール整理（Gmail接続必要）</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">今日届いた未読メールを重要度順にリストアップ。返信必要なものは下書きも作って</span></div>
+
+  <h3>📅 予定の整理</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">来週、山田さんと1時間ミーティングしたい。俺の空き時間を3つ候補で出して</span></div>
+
+  <h3>📊 Excelデータ集計</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">sales.xlsx を読んで、月別売上を集計して、summary.md にまとめて</span></div>
+
+  <h3>🌐 Webからの情報収集</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">この10社のサイトを調べて、それぞれのサービス概要とメアドを CSV にまとめて</span></div>
+
+  <h3>📝 文章の整形</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">この議事録、読みやすく整えて。要点3つを冒頭に、詳細はその後に並べて</span></div>
+
+  <h3>💻 簡単なアプリ作成</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">シンプルなTODOアプリを1ファイルのHTMLで作って。localStorageで保存して</span></div>
+
+  <h3>🔍 ファイル内容の検索</h3>
+  <div class="example"><span class="c-gray">&gt;</span> <span class="c-green">ドキュメントフォルダで「契約金額」って書いてるファイルを全部探して一覧にして</span></div>
+
+  <h2>7. 上達のコツ</h2>
+  <div class="box orange">
+    <ul>
+      <li><strong>毎日5分でも触る</strong>：習慣化が一番効く</li>
+      <li><strong>面倒な作業から任せる</strong>：ファイル名変更、データ整理、文章要約</li>
+      <li><strong>間違っても怖がらない</strong>：Editは安全、ESCで止められる</li>
+      <li><strong>完璧を求めない</strong>：80点で十分。人間が最終チェックすればいい</li>
+      <li><strong>よく使う頼みはメモしとく</strong>：テンプレ化すると毎回楽</li>
+    </ul>
+  </div>
+
+  <h2>8. 料金プラン（目安）</h2>
+  <table>
+    <tr><th style="width: 30%;">プラン</th><th style="width: 25%;">金額</th><th>こんな人向け</th></tr>
+    <tr><td><strong>Free</strong></td><td>0円</td><td>まずお試し。1日の利用回数制限あり</td></tr>
+    <tr><td><strong>Pro</strong></td><td>月$20 ≒ 3,000円</td><td>個人で本気で使う人。ほぼ制限なし</td></tr>
+    <tr><td><strong>Max</strong></td><td>月$100〜200</td><td>1日中使い倒すヘビーユーザー</td></tr>
+    <tr><td><strong>Teams</strong></td><td>月$25〜/人</td><td>会社で複数人使う時</td></tr>
+  </table>
+  <p class="tip">※ 最新金額は <code>claude.ai/pricing</code> で確認。為替・プラン変動あり。</p>
+
+  <h2>9. もっと詳しく知りたい時</h2>
+  <table>
+    <tr><th style="width: 40%;">リソース</th><th>URL / 場所</th></tr>
+    <tr><td>公式ドキュメント（日本語対応）</td><td><code>docs.claude.com/claude-code</code></td></tr>
+    <tr><td>ホリエモンAI学校コミュニティ</td><td>Slackで質問・情報交換</td></tr>
+    <tr><td>今井の動画コース</td><td>5月中公開予定（ホリエモンAI学校）</td></tr>
+    <tr><td>再参加（同じ内容）</td><td>5/19（火）・5/25（月）</td></tr>
+  </table>
+
+  <footer>
+    Page 2 / 2 ― Claude Code &amp; Cowork 受講者ハンドブック ― 2026年4月<br>
+    制作：今井涼晴
+  </footer>
+</div>
+
+</body>
+</html>

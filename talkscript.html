@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code講義 ― 講師台本（涼晴用）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #D97757;
+    --cream: #F5F0E8;
+    --ink: #1A1A1A;
+    --gray: #666;
+    --light: #FAF6F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Sans JP', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--light);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 24px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--orange);
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  header h1 .highlight { color: var(--orange); }
+  header .sub { color: var(--gray); font-size: 13px; }
+  .timeline {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-bottom: 30px;
+    font-size: 13px;
+  }
+  .timeline h3 { color: var(--orange); margin-bottom: 8px; font-size: 14px; }
+  .timeline ul { list-style: none; }
+  .timeline li {
+    padding: 4px 0;
+    display: flex;
+    gap: 12px;
+  }
+  .timeline .t {
+    font-weight: 700;
+    color: var(--orange);
+    min-width: 85px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .slide {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 5px solid var(--orange);
+  }
+  .slide-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e0dbd2;
+  }
+  .slide-num {
+    background: var(--orange);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .slide-title {
+    font-size: 17px;
+    font-weight: 800;
+    flex-grow: 1;
+  }
+  .slide-time {
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .talk {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #2a2a2a;
+  }
+  .talk::before {
+    content: "🎤 ";
+    font-size: 14px;
+  }
+  .note {
+    background: #fff8f0;
+    border-left: 3px solid #f0a060;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #8a5a30;
+    border-radius: 0 6px 6px 0;
+  }
+  .note::before { content: "💡 "; }
+  .break {
+    background: linear-gradient(90deg, rgba(217, 119, 87, 0.1), rgba(217, 119, 87, 0.05));
+    border: 2px dashed var(--orange);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    font-weight: 700;
+    margin: 18px 0;
+  }
+  .part-marker {
+    text-align: center;
+    margin: 40px 0 20px;
+    padding: 14px;
+    background: var(--orange);
+    color: white;
+    border-radius: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(217, 119, 87, 0.1);
+    color: #b05a3a;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  strong { color: var(--orange); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Claude Code <span class="highlight">&amp;</span> Cowork 講義台本</h1>
+    <div class="sub">
+      講師用カンペ（35スライド分）／ 一人称「俺」／ 専門用語は使わない<br>
+      別ウィンドウで開いて、画面共有の裏で見る
+    </div>
+  </header>
+
+  <div class="timeline">
+    <h3>⏱ タイム配分（合計3時間）</h3>
+    <ul>
+      <li><span class="t">9:00-9:10</span> Slide 1-3（オープニング、ゴール、流れ）</li>
+      <li><span class="t">9:10-9:40</span> Slide 4-8.5（Claude Codeって何？＋料金）</li>
+      <li><span class="t">9:40-10:40</span> Slide 9-14（インストール＆実践サポート）</li>
+      <li><span class="t">10:40-10:50</span> 休憩 ☕</li>
+      <li><span class="t">10:50-11:20</span> Slide 16-21（実際に使う）</li>
+      <li><span class="t">11:20-11:40</span> Slide 22-26（裏で何が起きてる）</li>
+      <li><span class="t">11:40-11:55</span> Slide 27-31（Cowork編）</li>
+      <li><span class="t">11:55-12:00</span> Slide 32-35（午後案内、締め）</li>
+    </ul>
+    <p style="font-size: 11px; color: var(--gray); margin-top: 8px;">
+      ※ Slide 8.5 は料金プラン（審判AIレビュー反映で追加）
+    </p>
+  </div>
+
+  <!-- ===== PART 1: OPENING ===== -->
+  <div class="part-marker">PART 1: オープニング（9:00-9:10）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">表紙</div><div class="slide-time">1-2分</div></div>
+    <div class="talk">おはようございます。今日1日よろしくお願いします。今井です。今日は「Claude Code & Cowork 1日Camp」ってことで、朝9時から夜18時まで、みっちりやっていくんで、よろしくお願いします。</div>
+    <div class="note">まずは名前だけ名乗って、すぐ次のスライドへ。長い自己紹介は要らない。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">今日のゴール</div><div class="slide-time">2-3分</div></div>
+    <div class="talk">今日1日でやるのは、これ。「帰る時には、自分のPCでClaude Codeが動いてる状態」にする。それだけ。使いこなせるようになる、じゃないんで。動かせればOK、ぐらいの気持ちで来て。</div>
+    <div class="note">ハードル下げるのがここの役目。完璧主義の人が肩の力抜けるように。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">今日の流れ</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">流れ説明しとくと、午前9時から12時が俺が喋るパート。12時から1時間お昼。で、13時から18時がみんなが手を動かす時間。後半は「こういうのが出たんですけど」「こうやればいいよ」をずっとやる感じ。分からなかったら絶対に遮ってOK。ついて来れなくても午後で追いつけるから。</div>
+    <div class="note">ここで安心感作る。質問歓迎のトーン確立。</div>
+  </div>
+
+  <!-- ===== PART 2: WHAT IS CLAUDE CODE ===== -->
+  <div class="part-marker">PART 2: Claude Codeって何？（9:10-9:35）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">PART 2 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">じゃあまず、「そもそもClaude Codeって何？」って話から。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">Claudeの3つの入り口</div><div class="slide-time">3-4分</div></div>
+    <div class="talk">Claudeって3つ入り口があって、普通のブラウザで使うやつ、これはChatGPTと同じ感覚。スマホアプリもある。で、今日やるのが真ん中の「Claude Code」。これは自分のPCで動くやつ。ファイルに直接触れる。これが今日のメイン。</div>
+    <div class="note">「Claude.aiもスマホアプリも既に使ってる人いる？」と軽く手を挙げてもらうと場が温まる。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">ChatGPTとの違い</div><div class="slide-time">4-5分</div></div>
+    <div class="talk">ChatGPTと何が違うのって言うと、ChatGPTは質問に答えるやつ。こっちはそうじゃなくて、「手を動かす」。ファイルを読んで、書き換えて、コマンドも勝手に打つ。言ってみれば、秘書1人雇ったみたいな感覚。</div>
+    <div class="note">「秘書雇った感覚」って言い方がピンと来る人多い。使う。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">たとえば何ができる</div><div class="slide-time">5-7分</div></div>
+    <div class="talk">具体例。たとえばデスクトップにあるPDF100個、日付でリネームして、って言ったらやってくれる。Excelの売上データ、月別に集計して、って言えばレポート作ってくれる。長い議事録読ませて「要点3つにまとめて」で即まとめてくれる。こういう、<strong>人間がやったら30分〜1時間かかる作業が数分で終わる</strong>ようになる。</div>
+    <div class="note">実体験1個だけ差し込む（合法性に問題ない例で。受講者の業務に近い例がベスト）。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">1時間が30秒に</div><div class="slide-time">3-4分</div></div>
+    <div class="talk">俺の体感言うと、Claude Code使う前、1時間かかってた作業が、今30秒で終わる。これマジで大げさじゃなくて。1時間が30秒ってことは、1日7時間使ってたら、その7時間が3分半になるってこと。そりゃ時間余るよねって話。</div>
+    <div class="note">ここでワクワク感ピーク。前のめりにさせてからインストールへ。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">8.5</div><div class="slide-title">料金プラン</div><div class="slide-time">2-3分</div></div>
+    <div class="talk">で、気になる料金の話。Claude Code、Freeプランでもとりあえず試せる。ただ制限あるから、本気で使うならProプラン、月20ドル、3,000円ちょいのやつ。個人ならこれで十分。Maxプランはガチで1日中使う人向け。今日はとりあえずFreeで触ってみて、気に入ったら家でPro入れるのがおすすめ。</div>
+    <div class="note">ここで「高いか安いか」の判断は受講者任せ。3,000円を「1時間の作業時間削減」と置き換えて言うと納得感増す。</div>
+  </div>
+
+  <!-- ===== PART 3: INSTALL ===== -->
+  <div class="part-marker">PART 3: インストール（9:35-10:35）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">PART 3 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">じゃあ一緒に動かしてみよう。ここからは、各自のPCで作業してもらうパート。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">大きな流れ（5ステップ）</div><div class="slide-time">2分</div></div>
+    <div class="talk">やることは5ステップ。アカウント作って、ターミナル開いて、Node.js入れて、Claude Code入れて、起動する。早い人で10分、詰まる人で30分。全員動くまで次行かないから、心配しないで。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">11</div><div class="slide-title">Step 1-2: アカウント＆ターミナル</div><div class="slide-time">10-15分</div></div>
+    <div class="talk">Step 1、ブラウザでclaude.aiを開いて、Sign upボタン押して、Googleのアカウントで入る。たぶんSMS認証ある。ここまで1-2分。ここで詰まる人いたら手挙げて。<br><br>Step 2、ターミナル。Windowsの人はスタートからPowerShellで検索。Macの人はSpotlightでターミナルって打つ。黒い画面出てきたらOK。</div>
+    <div class="note">Win/Mac両方画面共有で見せる。実際の画面出すと初心者にはすごく安心感。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">12</div><div class="slide-title">Step 3-4: Node.js → Claude Code</div><div class="slide-time">15-20分</div></div>
+    <div class="talk">Step 3、Node.jsっていうの入れる。ブラウザでnodejs.orgに行って、LTS版ってボタン押してダウンロード、あとはNextNext連打で入る。2分くらい。<br><br>入ったら、ターミナル開き直して「npm install -g @anthropic-ai/claude-code」って打つ。これがClaude Code本体のインストール。2-3分かかる。</div>
+    <div class="note">ここが一番つまづくポイント。「入ったか確認は node --version でバージョン出ればOK」って伝える。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">13</div><div class="slide-title">Step 5: 起動＆ログイン</div><div class="slide-time">5-10分</div></div>
+    <div class="talk">ターミナルで「claude」って打つだけ。初回はブラウザが勝手に開くから、Claude.aiでログインして承認押す。ターミナルに戻ると「Welcome to Claude Code」って画面が出る。これが出たら完了。おめでとう。</div>
+    <div class="note">ここで拍手。「動いた人、手挙げて！」で確認。動いてない人をピックアップ。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">14</div><div class="slide-title">うまくいかない時</div><div class="slide-time">5-15分</div></div>
+    <div class="talk">うまくいかない人。よくあるのはこの3つ。「command not found: claude」はターミナル再起動で直ることが多い。「npm: command not found」はNode.jsが入ってないからStep 3から。権限エラーはWindowsなら管理者実行、Macならsudoを付ける。それでもダメなら俺が直接見に行くから、手挙げて。</div>
+    <div class="note">ここで全員動くまで待つ。次行かない。会場全体で助け合いの雰囲気作る。</div>
+  </div>
+
+  <!-- ===== BREAK ===== -->
+  <div class="break">☕ 休憩 10分（10:35-10:45）<br>
+    <span style="font-size: 12px; color: var(--gray);">インストール終わってない人は、この時間に解決しちゃう</span>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">15</div><div class="slide-title">休憩スライド</div><div class="slide-time">-</div></div>
+    <div class="talk">（休憩中）</div>
+  </div>
+
+  <!-- ===== PART 4: HOW TO USE ===== -->
+  <div class="part-marker">PART 4: 実際に使う（10:45-11:15）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">16</div><div class="slide-title">PART 4 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">じゃあ動いたところで、実際に使ってみよう。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">17</div><div class="slide-title">日本語でOK</div><div class="slide-time">2-3分</div></div>
+    <div class="talk">まず大事なこと。全部日本語でOK。英語できなくても大丈夫。「今日の日付教えて」って打てば普通に答える。友達に話すみたいな感じでOK。敬語いらん。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">18</div><div class="slide-title">やってみる①：フォルダを見る</div><div class="slide-time">5-7分</div></div>
+    <div class="talk">試しに1個やってみよう。みんな自分のターミナルで「デスクトップにあるファイル教えて」って打ってみて。Claudeが勝手にコマンド叩いて教えてくれる。</div>
+    <div class="note">会場で一斉にやってもらう。「出た人ー？」で挙手確認。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">19</div><div class="slide-title">やってみる②：ファイル作る／直す</div><div class="slide-time">7-10分</div></div>
+    <div class="talk">次、「デスクトップに買い物.txtを作って、牛乳、卵、パンって書いて」って打ってみて。実際にデスクトップ見に行くと、ファイルできてる。感動するよね。<br><br>で、続けて「さっきの買い物にバナナ追加して」って打つと、今度は追加してくれる。全部書き直してるんじゃなくて、バナナだけ追加してる。</div>
+    <div class="note">全員がファイル作れた瞬間に「これだよね、Claude Codeは」って強調。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">20</div><div class="slide-title">覚えるのはこれだけ</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">操作で覚えるの、この4つだけ。ESCキー、/help、/clear、/exit。ESCは止めたい時。/helpは困った時のメニュー。/clearは話の流れリセット。/exitはClaude Code終了。これ以外は全部Claudeが勝手に教えてくれる。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">21</div><div class="slide-title">頼み方のコツ</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">頼み方のコツ。ダメな例は「lsコマンドを叩いて…」って自分でコマンド考えちゃうこと。それはClaudeの仕事だから、俺らはやりたいことだけ言えばいい。「TODOって書いてる行を全部探して」で十分。手段はあっちが考える。</div>
+  </div>
+
+  <!-- ===== PART 5: INSIDE ===== -->
+  <div class="part-marker">PART 5: 裏で何が起きてる（11:15-11:35）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">22</div><div class="slide-title">PART 5 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">ちょっと仕組みの話もしとく。完全に任せっぱなしでも使えるけど、何してるか分かってたほうが安心だから。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">23</div><div class="slide-title">Claudeが使う「手」は4つ</div><div class="slide-time">3-4分</div></div>
+    <div class="talk">Claudeが裏で使う道具、4種類しかない。Read（読む）、Write（書く）、Edit（直す）、Bash（コマンド）。これだけ。この4つが画面に流れてく。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">24</div><div class="slide-title">ブルー行の読み方</div><div class="slide-time">4-5分</div></div>
+    <div class="talk">ターミナルに青い丸とツール名が流れてくる。この青丸が「今やってること」。ツール名が「どの道具使ってるか」。その下の⎿マークが結果。これ見てると、Claudeが何してるか全部分かる。</div>
+    <div class="note">実機で実際に流してみせる。ここはデモ中心で。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">25</div><div class="slide-title">安全のしくみ</div><div class="slide-time">3-4分</div></div>
+    <div class="talk">安全面。危ないコマンド（ファイル消すとか）は必ず確認画面が出る。確認画面が出たら、内容読んで不安なら「No」押せばいい。あとESCキーでいつでも止められる。暴走とかしない作り。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">26</div><div class="slide-title">応用：画像も読める</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">応用で1個だけ見せとく。Claude、画像も読める。スクショ撮って、ターミナルにドラッグ＆ドロップして「これ見て何か教えて」って言える。エラー画面のスクショ投げて「意味教えて」ってよくやる。</div>
+  </div>
+
+  <!-- ===== PART 6: COWORK ===== -->
+  <div class="part-marker">PART 6: Cowork編（11:35-11:55）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">27</div><div class="slide-title">PART 6 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">最後に「Cowork」の話。今日のタイトルに入ってるやつ。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">28</div><div class="slide-title">Coworkって何</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">Coworkっていうのは、Claudeを自分のPCだけじゃなくて、Gmailとかカレンダーとか、外のアプリと繋げて使うこと。Claude Codeはあくまで自分のPC。Coworkになると、仕事全体をClaudeと一緒にやる感じになる。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">29</div><div class="slide-title">繋げられるアプリ</div><div class="slide-time">3-4分</div></div>
+    <div class="talk">繋げられるのはこの辺。Gmail、カレンダー、Slack、Google Drive、GitHub、Discord。繋ぎ方は、Claude.aiの設定→コネクターってとこから、普段のログインと同じ感覚で認証する。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">30</div><div class="slide-title">実例：メール整理</div><div class="slide-time">5-7分</div></div>
+    <div class="talk">たとえば朝「今日の未読メール、重要度順に並べて。返信要るやつは下書きも作って」って1行投げると、Claudeが全部のメール読んで、重要度判定して、下書きまで作ってくれる。これ、毎朝20〜30分かかってた作業が、1分で済むようになる。</div>
+    <div class="note">ここが一番受けるパート。具体的な時短量を言う。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">31</div><div class="slide-title">外部送信は人間レビュー</div><div class="slide-time">3-5分</div></div>
+    <div class="talk">ここだけは絶対守って。Claudeが下書きまで作るのはOK。でも「送信」ボタンは自分で押して。間違った情報送ったら取り返しつかないから。メールもSlackもDMも全部共通。これだけ。</div>
+    <div class="note">ここだけは強く言う。間違いなく伝える。</div>
+  </div>
+
+  <!-- ===== PART 7: CLOSING ===== -->
+  <div class="part-marker">PART 7: 締め（11:55-12:00）</div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">32</div><div class="slide-title">PART 7 表紙</div><div class="slide-time">30秒</div></div>
+    <div class="talk">じゃあ午前はここまで。午後の流れ説明して、お昼行こう。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">33</div><div class="slide-title">午後やること</div><div class="slide-time">2-3分</div></div>
+    <div class="talk">午後は13時から。最初の1時間はセットアップ確認。まだ動いてない人、ここで完全に動かす。14時から15時半で共通課題やって、15時半から10分休憩、あとはひたすらQ&A。自分の仕事の悩み、何でも持ってきて。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">34</div><div class="slide-title">共通課題：メモアプリ</div><div class="slide-time">2-3分</div></div>
+    <div class="talk">共通課題はこれ。ブラウザで動くメモアプリを、HTML 1ファイルで作る。プログラミング不要。Claudeと対話するだけで作れる。「シンプルなメモアプリをHTMLで作って」って一言投げて、そっから対話しながら育てていく。</div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">35</div><div class="slide-title">締め</div><div class="slide-time">1-2分</div></div>
+    <div class="talk">お疲れさま。午前はここまで。13時に戻ってきて。お昼食べてる間に、Claude.aiだけでも開いとくとスムーズ。じゃあ、お昼どうぞ。</div>
+    <div class="note">テンション上げて送り出す。「午後もっと楽しいよ」的に。</div>
+  </div>
+
+  <!-- ===== ===== -->
+  <div class="timeline" style="margin-top: 40px;">
+    <h3>🎯 講師として意識すること</h3>
+    <ul>
+      <li><span class="t">姿勢</span>「一緒に動かす」を徹底。「みんな動いた？」を頻繁に挟む</li>
+      <li><span class="t">言葉</span>専門用語出さない。出したら「◯◯って何かっていうと…」で即解説</li>
+      <li><span class="t">詰まり</span>詰まってる人1人でも見つけたら、全体で立ち止まる</li>
+      <li><span class="t">トーン</span>失敗歓迎ムード。「エラー出た人ラッキー、みんなで見よう」</li>
+      <li><span class="t">時間</span>15分以上押したら、どこか削る（最悪、応用パートは飛ばしてOK）</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
